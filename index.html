@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANGLOS FLIX | Inglés de Otro Nivel</title>
+  <style>
+    :root {
+      --bg: #0f1014;
+      --surface: #181a21;
+      --surface-hover: #222530;
+      --text: #f5f6fa;
+      --muted: #a4a9b8;
+      --red: #e50914;
+      --red-hover: #f41824;
+      --blue: #1e4ed8;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 4%;
+      background: rgba(15, 16, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      color: var(--red);
+    }
+
+    .brand-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    nav a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    nav a:hover, nav a.active { color: var(--text); font-weight: 600; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: var(--text);
+      font-size: 0.85rem;
+      width: 190px;
+      outline: none;
+      transition: border-color 0.2s, width 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: rgba(255, 255, 255, 0.35);
+      width: 230px;
+    }
+
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--red));
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    main {
+      padding: 20px 4% 60px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      margin-bottom: 36px;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(30, 78, 216, 0.45), transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(229, 9, 20, 0.35), transparent 50%),
+        linear-gradient(135deg, #0b132b 0%, #1c2541 45%, #111827 100%);
+      border: 1px solid var(--border);
+    }
+
+    .hero-content { max-width: 720px; position: relative; z-index: 2; }
+
+    .hero-kicker {
+      color: #f87171;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #d1d5db;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: var(--red-hover); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* SECTIONS & ROWS */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 28px 0 6px;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: var(--surface-hover);
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 16, 20, 0.82);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .thumb-title {
+      font-weight: 900;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+    }
+
+    .thumb-icon {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 1.6rem;
+      opacity: 0.92;
+    }
+
+    .card-body { padding: 12px 14px 14px; }
+    .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--red);
+      border-radius: 999px;
+    }
+
+    /* THEMES FOR THUMBNAILS */
+    .t-orange { background: linear-gradient(135deg, #b45309, #f59e0b 55%, #1e293b); }
+    .t-blue   { background: linear-gradient(135deg, #1d4ed8, #0284c7 60%, #0f172a); }
+    .t-dark   { background: linear-gradient(135deg, #1f2937, #4b5563 50%, #111827); }
+    .t-cyan   { background: linear-gradient(135deg, #0f172a, #0e7490 60%, #1e3a8a); }
+    .t-bee    { background: linear-gradient(135deg, #ca8a04, #facc15 55%, #78350f); }
+    .t-kids   { background: linear-gradient(135deg, #0284c7, #38bdf8 50%, #1e3a8a); }
+    .t-junior { background: linear-gradient(135deg, #6d28d9, #9333ea 55%, #1e1b4b); }
+    .t-anglos { background: linear-gradient(135deg, #1e3a8a, #dc2626 70%, #0f172a); }
+    .t-word   { background: linear-gradient(135deg, #991b1b, #e50914 55%, #0f172a); }
+    .t-talk   { background: linear-gradient(135deg, #0f766e, #115e59 55%, #111827); }
+    .t-test   { background: linear-gradient(135deg, #334155, #475569 50%, #0f172a); }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #181a22;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal-body { padding: 20px 24px; color: #d1d5db; font-size: 0.95rem; }
+    .modal-footer {
+      padding: 16px 24px 22px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 4%;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .search-box { width: 140px; }
+      .search-box:focus { width: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">ANGLOS FLIX</div>
+      <div class="brand-tag">ACADEMY · INGLÉS DE OTRO NIVEL</div>
+    </div>
+    <nav>
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#continuar">Series Gramaticales</a>
+      <a href="#niveles">Niveles</a>
+      <a href="#exclusivas">Wordflix & Retos</a>
+    </nav>
+    <div class="nav-actions">
+      <input id="searchInput" class="search-box" type="search" placeholder="Buscar curso o nivel..." />
+      <button class="profile-btn" id="profileBtn" title="Cambiar nombre de estudiante">
+        <span class="avatar" id="avatarLetter">S</span>
+        <span id="studentLabel">Sofia (A2)</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">CURSO RECOMENDADO: GRAMMARFLIX · TEMP. 1</div>
+        <h1>PRESENT PERFECT vs PAST SIMPLE:<br>Domina los tiempos del pasado</h1>
+        <p>12 episodios interactivos · Con audios en inglés americano, quizzes y retos listos para Google Classroom.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="openModalById('present-perfect')">▶ Reproducir Lección 1</button>
+          <button class="btn btn-secondary" onclick="openModalById('present-perfect')">ⓘ Más Información</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="continuar">
+      <h2 class="section-title">Series populares en Anglos Flix</h2>
+      <div class="section-sub">Continuar viendo</div>
+      <div class="card-grid" id="gridContinue"></div>
+    </section>
+
+    <section id="niveles">
+      <h2 class="section-title">Nuestros niveles y divisiones</h2>
+      <div class="section-sub">Anglos Academy</div>
+      <div class="card-grid" id="gridDivisions"></div>
+    </section>
+
+    <section id="exclusivas">
+      <h2 class="section-title">Series exclusivas</h2>
+      <div class="section-sub">Por categoría</div>
+      <div class="card-grid" id="gridExclusive"></div>
+    </section>
+  </main>
+
+  <footer>
+    Google Classroom · Plataforma GitHub Pages · Anglos © 2026 — Inglés de Otro Nivel
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:0.75rem;color:#f87171;font-weight:700;text-transform:uppercase" id="modalBadge"></div>
+          <h3 id="modalTitle" style="font-size:1.3rem;margin-top:4px;"></h3>
+        </div>
+        <button class="close-btn" id="closeModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="modalDesc"></p>
+        <p style="margin-top:12px;font-size:0.82rem;color:#a4a9b8;" id="modalMeta"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="copyLinkBtn">📋 Copiar enlace Classroom</button>
+        <a class="btn btn-primary" id="launchBtn" href="#" target="_blank" rel="noopener">Abrir módulo →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: "present-perfect",
+        row: "hidden",
+        title: "Present Perfect vs Past Simple",
+        shortTitle: "PRESENT PERFECT",
+        badge: "GrammarFlix · Temp. 1",
+        meta: "12 episodios · A2–B1",
+        desc: "Aprende cuándo usar experiencias sin tiempo específico frente a eventos terminados en el pasado con ejercicios interactivos.",
+        theme: "t-anglos",
+        icon: "⏳",
+        progress: 0,
+        url: "https://tu-usuario.github.io/anglos-grammarflix/"
+      },
+      {
+        id: "comparatives",
+        row: "continue",
+        title: "1. Comparatives & Superlatives",
+        shortTitle: "COMPARATIVES & SUPERLATIVES",
+        badge: "Nivel A2",
+        meta: "Episodio 3/6",
+        desc: "Domina adjetivos cortos, largos e irregulares con comparaciones reales y práctica auditiva.",
+        theme: "t-orange",
+        icon: "⚡",
+        progress: 68,
+        url: "https://tu-usuario.github.io/anglos-comparatives/"
+      },
+      {
+        id: "modals",
+        row: "continue",
+        title: "2. Modal Verbs in Action",
+        shortTitle: "MODALS IN ACTION",
+        badge: "Nivel B1",
+        meta: "Episodio 1/4",
+        desc: "Should, must, have to, might y could aplicados a situaciones reales de viaje, trabajo y vida diaria.",
+        theme: "t-blue",
+        icon: "💬",
+        progress: 15,
+        url: "https://tu-usuario.github.io/anglos-modals/"
+      },
+      {
+        id: "phrasal",
+        row: "continue",
+        title: "3. Phrasal Verbs Secret",
+        shortTitle: "PHRASAL VERBS SECRET",
+        badge: "Nivel B2",
+        meta: "Episodio 5/6",
+        desc: "Los phrasal verbs más usados en Estados Unidos y Reino Unido explicados en contexto natural.",
+        theme: "t-dark",
+        icon: "🔑",
+        progress: 90,
+        url: "https://tu-usuario.github.io/anglos-phrasals/"
+      },
+      {
+        id: "pronunciation",
+        row: "continue",
+        title: "4. Pronunciation Bootcamp",
+        shortTitle: "PRONUNCIATION",
+        badge: "Nivel A1–B2",
+        meta: "Episodio 2/5",
+        desc: "Entrenamiento de ritmo, entonación y contracciones reales (wanna, gotta, gonna).",
+        theme: "t-cyan",
+        icon: "🎙️",
+        progress: 40,
+        url: "https://tu-usuario.github.io/anglos-pronunciation/"
+      },
+      {
+        id: "abejitas",
+        row: "divisions",
+        title: "ANGLOS ABEJITAS",
+        shortTitle: "ANGLOS ABEJITAS",
+        badge: "Preescolar (4–6)",
+        meta: "12 módulos · Inicial",
+        desc: "Canciones, juegos visuales, colores, animales y pronunciación guiada para los más pequeños.",
+        theme: "t-bee",
+        icon: "🐝",
+        progress: 0,
+        url: "https://tu-usuario.github.io/anglos-abejitas/"
+      },
+      {
+        id: "kids",
+        row: "divisions",
+        title: "ANGLOS KIDS",
+        shortTitle: "ANGLOS KIDS",
+        badge: "Primaria (7–11)",
+        meta: "18 módulos · A1–A2",
+        desc: "Misiones diarias, avatares, vocabulario gamificado y retos de listening & speaking.",
+        theme: "t-kids",
+        icon: "🚀",
+        progress: 0,
+        url: "https://tu-usuario.github.io/anglos-kids/"
+      },
+      {
+        id: "juniors",
+        row: "divisions",
+        title: "ANGLOS JUNIORS",
+        shortTitle: "ANGLOS JUNIORS",
+        badge: "Secundaria (12–15)",
+        meta: "24 módulos · A2–B1",
+        desc: "Proyectos dinámicos, gramática activa, debates y preparación para certificaciones.",
+        theme: "t-junior",
+        icon: "🎧",
+        progress: 0,
+        url: "https://tu-usuario.github.io/anglos-juniors/"
+      },
+      {
+        id: "anglos",
+        row: "divisions",
+        title: "ANGLOS (GENERAL)",
+        shortTitle: "ANGLOS",
+        badge: "Jóvenes y Adultos",
+        meta: "32 módulos · B1–C1",
+        desc: "Inglés profesional, fluidez avanzada, escenarios de negocios, medicina y viajes.",
+        theme: "t-anglos",
+        icon: "🎓",
+        progress: 0,
+        url: "https://tu-usuario.github.io/anglos-general/"
+      },
+      {
+        id: "wordflix",
+        row: "exclusive",
+        title: "WORDFLIX: Slang & Idioms",
+        shortTitle: "WORDFLIX",
+        badge: "B1–C1",
+        meta: "US vs UK Slang",
+        desc: "Expresiones urbanas, modismos y diferencias clave entre inglés americano y británico.",
+        theme: "t-word",
+        icon: "🔥",
+        progress: 0,
+        url: "https://tu-usuario.github.io/anglos-wordflix/"
+      },
+      {
+        id: "kidflix",
+        row: "exclusive",
+        title: "KIDFLIX: Adventure English",
+        shortTitle: "KIDFLIX",
+        badge: "Kids & Juniors",
+        meta: "Historias interactivas",
+        desc: "Cuentos cortos y aventuras interactivas diseñadas para reforzar vocabulario sin aburrirse.",
+        theme: "t-kids",
+        icon: "⭐",
+        progress: 0,
+        url: "https://tu-usuario.github.io/anglos-kidflix/"
+      },
+      {
+        id: "talkflix",
+        row: "exclusive",
+        title: "TALKFLIX: Conversaciones Reales",
+        shortTitle: "TALKFLIX",
+        badge: "A2–B2",
+        meta: "Listening & Podcast",
+        desc: "Diálogos cotidianos y simulaciones reales con comprensión auditiva.",
+        theme: "t-talk",
+        icon: "🗣️",
+        progress: 0,
+        url: "https://tu-usuario.github.io/anglos-talkflix/"
+      },
+      {
+        id: "testflix",
+        row: "exclusive",
+        title: "TESTFLIX: Simulador de Exámenes",
+        shortTitle: "TESTFLIX",
+        badge: "Todos los niveles",
+        meta: "Evaluaciones diagnósticas",
+        desc: "Tests cronometrados y diagnósticos de ubicación con calificación instantánea.",
+        theme: "t-test",
+        icon: "📊",
+        progress: 0,
+        url: "https://tu-usuario.github.io/anglos-testflix/"
+      }
+    ];
+
+    let activeItem = null;
+
+    function createCard(item) {
+      const el = document.createElement("article");
+      el.className = "card";
+      el.onclick = () => openModal(item);
+      const progressBar = item.progress > 0
+        ? `<div class="progress-track"><div class="progress-fill" style="width:${item.progress}%"></div></div>`
+        : "";
+      const pctLabel = item.progress > 0 ? `<span>${item.progress}%</span>` : `<span>Ver módulo</span>`;
+
+      el.innerHTML = `
+        <div class="thumb ${item.theme}">
+          <span class="thumb-icon">${item.icon}</span>
+          <span class="badge">${item.badge}</span>
+          <div class="thumb-title">${item.shortTitle}</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">${item.title}</div>
+          <div class="card-meta"><span>${item.meta}</span>${pctLabel}</div>
+          ${progressBar}
+        </div>
+      `;
+      return el;
+    }
+
+    function render(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const map = {
+        continue: document.getElementById("gridContinue"),
+        divisions: document.getElementById("gridDivisions"),
+        exclusive: document.getElementById("gridExclusive")
+      };
+      Object.values(map).forEach(node => (node.innerHTML = ""));
+
+      ITEMS.filter(i => i.row !== "hidden").forEach(item => {
+        const hay = `${item.title} ${item.badge} ${item.meta} ${item.desc}`.toLowerCase();
+        if (!q || hay.includes(q)) {
+          map[item.row].appendChild(createCard(item));
+        }
+      });
+    }
+
+    function openModal(item) {
+      activeItem = item;
+      document.getElementById("modalBadge").textContent = item.badge;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("modalMeta").textContent = `${item.meta} · URL: ${item.url}`;
+      document.getElementById("launchBtn").href = item.url;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function openModalById(id) {
+      const item = ITEMS.find(i => i.id === id);
+      if (item) openModal(item);
+    }
+
+    document.getElementById("closeModal").onclick = () =>
+      document.getElementById("modalBackdrop").classList.remove("open");
+
+    document.getElementById("modalBackdrop").onclick = (e) => {
+      if (e.target.id === "modalBackdrop") e.currentTarget.classList.remove("open");
+    };
+
+    document.getElementById("copyLinkBtn").onclick = async () => {
+      if (!activeItem) return;
+      try {
+        await navigator.clipboard.writeText(activeItem.url);
+        const btn = document.getElementById("copyLinkBtn");
+        btn.textContent = "✅ Enlace copiado";
+        setTimeout(() => (btn.textContent = "📋 Copiar enlace Classroom"), 1800);
+      } catch {
+        prompt("Copia este enlace:", activeItem.url);
+      }
+    };
+
+    document.getElementById("searchInput").addEventListener("input", e => render(e.target.value));
+
+    // PERFIL LOCAL
+    function loadProfile() {
+      const saved = localStorage.getItem("anglos_student") || "Sofia (A2)";
+      document.getElementById("studentLabel").textContent = saved;
+      document.getElementById("avatarLetter").textContent = saved.charAt(0).toUpperCase();
+    }
+
+    document.getElementById("profileBtn").onclick = () => {
+      const name = prompt("Nombre y nivel del estudiante:", localStorage.getItem("anglos_student") || "Sofia (A2)");
+      if (name && name.trim()) {
+        localStorage.setItem("anglos_student", name.trim());
+        loadProfile();
+      }
+    };
+
+    loadProfile();
+    render();
+  </script>
+</body>
+</html>
